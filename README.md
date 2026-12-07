@@ -8,7 +8,7 @@ Practice explaining hard medical news to a patient who doesn't speak much Englis
 
 I co-wrote a paper in *BJC Reports* about disparities in cancer care for patients with limited English proficiency (LEP). After working on it, the thing I kept coming back to wasn't the numbers. It was the conversation in the exam room. The doctor explains, the patient says "yes, okay," and everyone leaves thinking it went fine. A lot of the time the patient didn't follow most of it. They were just being polite, or didn't want to waste the doctor's time.
 
-That's a communication problem, and communication is something you can practice. Yoodli already does AI roleplays for interviews and sales calls, so I wanted to try one for a conversation where getting it wrong actually hurts someone.
+That's a communication problem, and communication is something you can practice. There are already AI roleplay tools for practicing interviews and sales calls, so I wanted to try one for a conversation where getting it wrong actually hurts someone.
 
 The patients are based on communities near where I live. Spanish, Vietnamese and Somali are some of the most common languages in King County besides English, so there's Rosa in Burien, Mr. Nguyễn in the Rainier Valley and Hodan in Tukwila. They're made up, but I tried to write them as real people and not stereotypes. Each of them has their own reason for not telling you they're lost.
 
@@ -18,7 +18,7 @@ You pick a patient and a scenario (a colon cancer biopsy result, a BRCA2 genetic
 
 There are three parts:
 
-**1. The patient.** Each turn goes to an LLM (Claude Haiku through the Vercel AI Gateway) that plays the patient. The trick is that it doesn't just return a reply. It returns structured output with:
+**1. The patient.** Each turn goes to a small, fast OpenAI model (`gpt-6-luna`, with reasoning turned off so it replies in about a second) that plays the patient. The trick is that it doesn't just return a reply. It returns structured output with:
 
 - what it says out loud
 - which of the scenario's key points it *genuinely* understands so far
@@ -38,7 +38,7 @@ You only see the reply during the conversation. The rest stays hidden until the 
 
 I kept this part rule-based on purpose. It's instant, it's free, and it can't make things up.
 
-**3. The debrief.** At the end you see how many key points the patient really got, what they walked out believing, and every moment they said yes without understanding. Then a second model (Claude Sonnet) reads the transcript plus the hidden state and the stats, and grades you on a rubric. It also picks out up to 3 specific things you said and rewrites them in plain English.
+**3. The debrief.** At the end you see how many key points the patient really got, what they walked out believing, and every moment they said yes without understanding. Then a bigger model (`gpt-6.1-terra`) reads the transcript plus the hidden state and the stats, and grades you on a rubric. It also picks out up to 3 specific things you said and rewrites them in plain English.
 
 ## Running it
 
@@ -49,12 +49,13 @@ npm install
 npm run dev
 ```
 
-The AI calls go through the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway). Locally you can either:
+You'll need an OpenAI API key in `.env.local`:
 
-- link the project with `vercel link` and run `vercel env pull` (that uses OIDC, no key needed), or
-- make a gateway API key and put `AI_GATEWAY_API_KEY=...` in `.env.local`
+```
+OPENAI_API_KEY=sk-...
+```
 
-You can swap models with `PATIENT_MODEL` and `COACH_MODEL` (see `.env.example`).
+You can swap models with `PATIENT_MODEL` and `COACH_MODEL` (see `.env.example`). A whole practice session costs me around a few cents, almost all of it the debrief.
 
 Speech uses the browser's built-in speech recognition, so the mic works best in Chrome or Edge. You can always just type, but typed turns don't get a pace score.
 

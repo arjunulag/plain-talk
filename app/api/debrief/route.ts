@@ -1,5 +1,5 @@
 import { generateText, Output } from "ai";
-import { COACH_MODEL, coachInstructions, transcriptText } from "@/lib/prompts";
+import { coachInstructions, coachModel, transcriptText } from "@/lib/prompts";
 import { getPersona, getScenario } from "@/lib/scenarios";
 import { Debrief, DebriefRequest } from "@/lib/schemas";
 import { aiError } from "@/lib/ai-error";
@@ -36,11 +36,12 @@ Write the debrief.`;
 
   try {
     const { output } = await generateText({
-      model: COACH_MODEL,
+      model: coachModel(),
       instructions: coachInstructions(persona, scenario),
       prompt,
       output: Output.object({ schema: Debrief }),
-      maxOutputTokens: 2000,
+      maxOutputTokens: 6000,
+      providerOptions: { openai: { reasoningEffort: "low", store: false } },
     });
     return Response.json(output);
   } catch (err) {

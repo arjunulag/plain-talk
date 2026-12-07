@@ -68,8 +68,8 @@ export default function Home() {
                     thinking it went fine.
                   </p>
                   <p>
-                    That&apos;s a communication problem, and communication is a skill you can practice. Yoodli already does
-                    this for sales calls and interviews. I wanted to see what it looks like for one of the
+                    That&apos;s a communication problem, and communication is a skill you can practice. There are AI
+                    roleplay tools for sales calls and interviews. I wanted to see what one looks like for one of the
                     highest-stakes conversations there is. The patients are based on the communities around me in King County:
                     Spanish, Vietnamese and Somali speakers in Burien, the Rainier Valley and Tukwila.
                   </p>
@@ -82,7 +82,7 @@ export default function Home() {
               </div>
             </section>
             <footer className="mx-auto max-w-5xl px-5 py-8 text-xs text-stone-400">
-              Built by Arjun Ulag. Not affiliated with Yoodli or any health system. Practice tool, not medical advice.
+              Built by Arjun Ulag. Not affiliated with any health system. Practice tool, not medical advice.
             </footer>
           </>
         }

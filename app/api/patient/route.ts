@@ -1,5 +1,5 @@
 import { generateText, Output } from "ai";
-import { PATIENT_MODEL, patientInstructions } from "@/lib/prompts";
+import { PATIENT_REASONING, patientInstructions, patientModel } from "@/lib/prompts";
 import { getPersona, getScenario } from "@/lib/scenarios";
 import { PatientRequest, PatientTurn } from "@/lib/schemas";
 import { aiError } from "@/lib/ai-error";
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
   try {
     const { output } = await generateText({
-      model: PATIENT_MODEL,
+      model: patientModel(),
       instructions: patientInstructions(persona, scenario, state),
       // The clinician is the "user" and the patient is the model.
       messages: messages.map((m) => ({
@@ -26,8 +26,8 @@ export async function POST(req: Request) {
         content: m.text,
       })),
       output: Output.object({ schema: PatientTurn }),
-      temperature: 0.7,
-      maxOutputTokens: 600,
+      maxOutputTokens: 2000,
+      providerOptions: { openai: { reasoningEffort: PATIENT_REASONING, store: false } },
     });
 
     // Only keep ids that are real key points.

@@ -1,8 +1,14 @@
 import type { Persona, Scenario } from "./scenarios";
 import type { HiddenState, Message } from "./schemas";
 
-export const PATIENT_MODEL = process.env.PATIENT_MODEL ?? "anthropic/claude-haiku-5.5";
-export const COACH_MODEL = process.env.COACH_MODEL ?? "anthropic/claude-sonnet-5.5";
+import { openai } from "@ai-sdk/openai";
+
+// OpenAI models, called directly with OPENAI_API_KEY. The patient has to be
+// fast (you're waiting on it mid-conversation), so it gets a small model with
+// little reasoning. The coach runs once at the end and can take its time.
+export const patientModel = () => openai(process.env.PATIENT_MODEL ?? "gpt-6-luna");
+export const coachModel = () => openai(process.env.COACH_MODEL ?? "gpt-6.1-terra");
+export const PATIENT_REASONING = process.env.PATIENT_REASONING ?? "none";
 
 export function patientInstructions(p: Persona, s: Scenario, state: HiddenState) {
   return `You are role-playing a patient so that a clinician (or a student) can practice explaining medical news to someone with limited English proficiency. Stay fully in character. Never mention being an AI, never break the fourth wall, never coach the clinician.
@@ -41,7 +47,7 @@ Update this state honestly after the clinician's latest message. Be strict: hear
 }
 
 export function coachInstructions(p: Persona, s: Scenario) {
-  return `You are an experienced communication coach for clinicians, in the style of a supportive speech coach. You give specific, honest, kind feedback, grounded in exactly what was said.
+  return `You are an experienced communication coach for clinicians, like a supportive speech coach. You give specific, honest, kind feedback, grounded in exactly what was said.
 
 The clinician just practiced this conversation:
 - Scenario: ${s.title}. ${s.summary}
