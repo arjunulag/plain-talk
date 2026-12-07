@@ -2,7 +2,9 @@
 
 Practice explaining hard medical news to a patient who doesn't speak much English, and find out what they actually understood.
 
-**Live demo:** _coming soon_
+**Live demo:** https://plain-talk-delta.vercel.app
+
+![A real debrief: the patient's teach-back showed he missed the part about his kids](public/debrief.jpeg)
 
 ## Why I made this
 

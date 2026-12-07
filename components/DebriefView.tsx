@@ -279,8 +279,8 @@ function GradeChart({ turns }: { turns: ClinicianTurn[] }) {
             <rect
               x={i * bw + bw * 0.18}
               width={bw * 0.64}
-              y={g == null ? H - 2 : y(g)}
-              height={g == null ? 2 : H - y(g)}
+              y={Math.min(H - 3, g == null ? H : y(g))}
+              height={Math.max(3, g == null ? 0 : H - y(g))}
               rx={3}
               fill={color[gradeTone(g)]}
             />
