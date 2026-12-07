@@ -1,6 +1,6 @@
 import { Studio } from "@/components/Studio";
 
-const REPO_URL = "https://github.com/";
+const REPO_URL = "https://github.com/arjunulag/plain-talk";
 
 export default function Home() {
   return (
